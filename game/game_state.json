@@ -1,0 +1,24 @@
+{
+  "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "moves": [],
+  "moves_san": [],
+  "pgn": "[Event \"GitHub Chess Arena\"]\n[Site \"GitHub\"]\n[Date \"????.??.??\"]\n[Round \"1\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n\n*\n",
+  "turn": "white",
+  "status": "in_progress",
+  "status_message": "White to move.",
+  "is_game_over": false,
+  "result": "*",
+  "winner": null,
+  "in_check": false,
+  "check_square": null,
+  "players": {
+    "white": null,
+    "black": null
+  },
+  "allow_same_player": false,
+  "last_move": null,
+  "total_moves": 0,
+  "last_pr_number": null,
+  "processed_prs": []
+}
