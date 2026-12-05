@@ -118,7 +118,7 @@ def test_generate_board_svg_and_update_readme_end_to_end(tmp_path: Path) -> None
     assert readme_path.read_text(encoding="utf-8") == readme
 
     # Verify required README sections & content
-    assert "# GitHub Chess Arena" in readme
+    assert "# Push2Mate" in readme
     assert "![GitHub Chess Board](assets/chessboard.svg)" in readme
     assert "## Game Information" in readme
     assert "## Move History" in readme

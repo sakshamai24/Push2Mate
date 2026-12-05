@@ -3,7 +3,7 @@
   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
   "moves": [],
   "moves_san": [],
-  "pgn": "[Event \"GitHub Chess Arena\"]\n[Site \"GitHub\"]\n[Date \"????.??.??\"]\n[Round \"1\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n\n*\n",
+  "pgn": "[Event \"Push2Mate\"]\n[Site \"GitHub\"]\n[Date \"????.??.??\"]\n[Round \"1\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n\n*\n",
   "turn": "white",
   "status": "in_progress",
   "status_message": "White to move.",

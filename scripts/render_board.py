@@ -96,9 +96,9 @@ def render_board_svg(
             f'xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'viewBox="0 0 {CANVAS_SIZE} {CANVAS_SIZE}" '
             f'width="{CANVAS_SIZE}" height="{CANVAS_SIZE}" '
-            f'role="img" aria-label="GitHub Chess Arena Board">'
+            f'role="img" aria-label="Push2Mate Board">'
         ),
-        "  <title>GitHub Chess Arena</title>",
+        "  <title>Push2Mate</title>",
         "  <defs>",
         '    <radialGradient id="check-glow" cx="50%" cy="50%" r="50%">',
         f'      <stop offset="0%" stop-color="{COLOR_CHECK}" stop-opacity="0.88"/>',

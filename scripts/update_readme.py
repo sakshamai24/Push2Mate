@@ -1,4 +1,4 @@
-"""README dashboard generator for Push2Mate (GitHub Chess Arena).
+"""README dashboard generator for Push2Mate (Push2Mate).
 
 Generates a polished, deterministic `README.md` from `game/game_state.json`,
 embedding the generated SVG chessboard, status badges, game metadata,
@@ -120,7 +120,7 @@ def render_readme(state: dict[str, Any]) -> str:
         )
 
     sections = [
-        "# GitHub Chess Arena",
+        "# Push2Mate",
         "",
         "A serverless, GitHub-native multiplayer chess game powered entirely by Pull Requests, "
         "GitHub Actions, `python-chess`, and a live SVG chessboard rendered directly in this README.",

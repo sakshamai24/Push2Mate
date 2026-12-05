@@ -1,4 +1,4 @@
-# GitHub Chess Arena
+# Push2Mate
 
 A serverless, GitHub-native multiplayer chess game powered entirely by Pull Requests, GitHub Actions, `python-chess`, and a live SVG chessboard rendered directly in this README.
 

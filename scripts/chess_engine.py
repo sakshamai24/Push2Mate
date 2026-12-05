@@ -169,7 +169,7 @@ def build_pgn(
 ) -> str:
     """Build a deterministic, standards-compliant PGN string from move history."""
     game = chess.pgn.Game()
-    game.headers["Event"] = "GitHub Chess Arena"
+    game.headers["Event"] = "Push2Mate"
     game.headers["Site"] = "GitHub"
     game.headers["Date"] = "????.??.??"
     game.headers["Round"] = "1"
