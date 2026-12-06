@@ -1,4 +1,4 @@
-# Python
+
 __pycache__/
 *.py[cod]
 *$py.class
@@ -7,10 +7,9 @@ __pycache__/
 .venv/
 venv/
 
-# Temporary / atomic write leftovers
 *.tmp
+/sim_preview
 
-# OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
