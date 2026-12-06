@@ -1,0 +1,151 @@
+name: Validate Chess Move PR
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - edited
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: validate-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate-move:
+    name: Validate Proposed Move
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.type != 'Bot'
+
+    steps:
+      - name: Checkout trusted base branch only
+        uses: actions/checkout@v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5.6.0
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Fetch PR changed files via GitHub API
+        uses: actions/github-script@v7.0.1
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              per_page: 100,
+            });
+            const filenames = files.map((f) => f.filename);
+            const outPath = path.join(process.env.RUNNER_TEMP, "changed_files.json");
+            fs.writeFileSync(outPath, JSON.stringify(filenames, null, 2), "utf8");
+
+      - name: Run read-only move validation
+        id: validate
+        continue-on-error: true
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          python -m scripts.validate_move \
+            --changed-files-json "${RUNNER_TEMP}/changed_files.json" \
+            --output-json "${RUNNER_TEMP}/validation_result.json"
+
+      - name: Post validation comment and apply labels
+        uses: actions/github-script@v7.0.1
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const resultPath = path.join(process.env.RUNNER_TEMP, "validation_result.json");
+            if (!fs.existsSync(resultPath)) {
+              core.setFailed("Validation did not produce a result file.");
+              return;
+            }
+            const result = JSON.parse(fs.readFileSync(resultPath, "utf8"));
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+
+            const labelCatalog = {
+              "chess:valid": { color: "2ea44f", description: "Chess move validated as legal" },
+              "chess:invalid": { color: "d73a4a", description: "Chess move rejected or invalid" },
+              "chess:applied": { color: "6f42c1", description: "Chess move applied to game state" },
+            };
+
+            async function ensureLabel(name) {
+              const meta = labelCatalog[name];
+              if (!meta) return;
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch (err) {
+                if (err.status === 404) {
+                  await github.rest.issues.createLabel({
+                    owner,
+                    repo,
+                    name,
+                    color: meta.color,
+                    description: meta.description,
+                  });
+                }
+              }
+            }
+
+            if (result.label) {
+              await ensureLabel(result.label);
+            }
+
+            for (const labelToRemove of result.remove_labels || []) {
+              try {
+                await github.rest.issues.removeLabel({
+                  owner,
+                  repo,
+                  issue_number,
+                  name: labelToRemove,
+                });
+              } catch (err) {
+                if (err.status !== 404) {
+                  core.warning(`Could not remove label ${labelToRemove}: ${err.message}`);
+                }
+              }
+            }
+
+            if (result.label) {
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number,
+                labels: [result.label],
+              });
+            }
+
+            if (result.comment) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body: result.comment,
+              });
+            }
+
+            if (!result.valid) {
+              core.setFailed(result.reason || "Chess move validation failed.");
+            }

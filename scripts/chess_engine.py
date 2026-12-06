@@ -538,3 +538,50 @@ def get_san_move_pairs(state: dict[str, Any]) -> list[tuple[int, str, str | None
         black_san = moves_san[i + 1] if i + 1 < len(moves_san) else None
         pairs.append((move_number, white_san, black_san))
     return pairs
+
+
+def _parse_bool_env(value: str | None) -> bool:
+    return str(value or "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI entrypoint for initializing game state and PGN files."""
+    import argparse
+    import os
+
+    parser = argparse.ArgumentParser(description="Initialize Push2Mate chess game files.")
+    parser.add_argument("--init", action="store_true", help="Initialize a fresh game.")
+    parser.add_argument("--state-path", default=str(GAME_STATE_PATH))
+    parser.add_argument("--pgn-path", default=str(GAME_PGN_PATH))
+    parser.add_argument(
+        "--initial-fen",
+        default=os.environ.get("INITIAL_FEN") or chess.STARTING_FEN,
+    )
+    parser.add_argument("--white-player", default=os.environ.get("WHITE_PLAYER") or None)
+    parser.add_argument("--black-player", default=os.environ.get("BLACK_PLAYER") or None)
+    parser.add_argument(
+        "--allow-same-player",
+        action="store_true",
+        default=_parse_bool_env(os.environ.get("ALLOW_SAME_PLAYER")),
+    )
+    args = parser.parse_args(argv)
+
+    if args.init:
+        fen = (args.initial_fen or "").strip() or chess.STARTING_FEN
+        state = initialize_game_files(
+            state_path=args.state_path,
+            pgn_path=args.pgn_path,
+            initial_fen=fen,
+            white_player=args.white_player,
+            black_player=args.black_player,
+            allow_same_player=args.allow_same_player,
+        )
+        print(f"Initialized game at FEN: {state['fen']}")
+        return 0
+
+    parser.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
