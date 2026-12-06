@@ -3,3 +3,4 @@
 # Your actual move is always read from the PR title: /move <UCI_MOVE>
 
 - just added firts move in white from e2 to e4
+- can i move again with black c7 to c5
