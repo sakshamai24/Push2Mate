@@ -2,9 +2,9 @@
 
 A serverless, GitHub-native multiplayer chess game powered entirely by Pull Requests, GitHub Actions, `python-chess`, and a live SVG chessboard rendered directly in this README.
 
-![Status: In Progress](https://img.shields.io/badge/Status-In%20Progress-2ea44f?style=for-the-badge) ![Turn: White to move](https://img.shields.io/badge/Turn-White%20to%20move-f0d9b5?style=for-the-badge)
+![Status: In Progress](https://img.shields.io/badge/Status-In%20Progress-2ea44f?style=for-the-badge) ![Turn: Black to move](https://img.shields.io/badge/Turn-Black%20to%20move-1f2937?style=for-the-badge)
 
-> **Current Turn:** ⬜ **White to move**
+> **Current Turn:** ⬛ **Black to move**
 
 ---
 
@@ -18,20 +18,22 @@ A serverless, GitHub-native multiplayer chess game powered entirely by Pull Requ
 
 | Field | Value |
 | :--- | :--- |
-| **White Player** | _Waiting for player_ |
+| **White Player** | `@sksmagr23` |
 | **Black Player** | _Waiting for player_ |
-| **Current Turn** | ⬜ **White to move** |
-| **Game Status** | White to move. |
-| **Last Move** | _None yet_ |
-| **Total Moves** | `0` |
-| **FEN** | `rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1` |
+| **Current Turn** | ⬛ **Black to move** |
+| **Game Status** | Black to move. |
+| **Last Move** | **e3** (`e2e3`) by White (`@sksmagr23`) — PR #2 |
+| **Total Moves** | `1` |
+| **FEN** | `rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq - 0 1` |
 | **PGN** | [game/game.pgn](game/game.pgn) |
 
 ---
 
 ## Move History
 
-_No moves played yet. Open a Pull Request titled `/move e2e4` to make the opening move!_
+| Move | White | Black |
+| ---: | :---: | :---: |
+| 1 | `e3` | `—` |
 
 ---
 
